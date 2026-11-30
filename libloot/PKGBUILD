@@ -6,7 +6,7 @@ pkgname=(
   'python-libloot'
 )
 pkgbase=libloot
-pkgver=0.29.7
+pkgver=0.29.8
 pkgrel=1
 pkgdesc="A C++ library for accessing LOOT's metadata and sorting functionality."
 arch=('x86_64')
@@ -25,7 +25,7 @@ makedepends=(
   'python-installer'
 )
 source=("git+https://github.com/loot/libloot.git#tag=$pkgver")
-sha256sums=('08ba57c44728dea13de31e7b8be29d9980df5030dcf5037a1d0b196808201462')
+sha256sums=('4767e6ee3efb5ac0eb6ae408d3ceb7f9023458162eccf01a7b8d3e451496d276')
 
 prepare() {
   cd "$pkgbase"
@@ -40,7 +40,7 @@ build() {
   local cmake_options=(
     -B build
     -S cpp
-    -W -no-author
+    -W no-author
     -D CMAKE_BUILD_TYPE='RelWithDebInfo'
     -D CMAKE_INSTALL_PREFIX='/usr'
     -D LIBLOOT_BUILD_TESTS='OFF'
