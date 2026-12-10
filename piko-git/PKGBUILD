@@ -1,10 +1,10 @@
 pkgname=piko-git
-pkgver=1.0.0.rc.1.r0.gd318e2f
+pkgver=1.0.0.r4.gaa51117
 pkgrel=1
 pkgdesc="A simple, secure ALPM package manager"
 arch=('x86_64')
 url="https://github.com/guinux/piko"
-license=('Apache-2.0 AND MIT')
+license=('Apache-2.0 OR MIT')
 depends=(
   'glibc'
   'gpgme'
