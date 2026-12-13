@@ -1,5 +1,5 @@
 pkgname=piko-git
-pkgver=1.0.0.r4.gaa51117
+pkgver=1.0.0.r10.g3248b84
 pkgrel=1
 pkgdesc="A simple, secure ALPM package manager"
 arch=('x86_64')
@@ -16,11 +16,14 @@ depends=(
 makedepends=(
   'cargo'
   'git'
+  'just'
 )
 provides=("${pkgname%-git}")
 conflicts=("${pkgname%-git}")
-source=('git+https://github.com/guinux/piko.git')
-sha256sums=('SKIP')
+source=('git+https://github.com/guinux/piko.git'
+        'https://github.com/guinux/piko/pull/6.patch')
+sha256sums=('SKIP'
+            '7ad65c04fa3142cf833b9972aba7949386fb6f4da2ffec5b3dd09cad9c3ab806')
 
 pkgver() {
   cd "${pkgname%-git}"
@@ -31,6 +34,9 @@ prepare() {
   cd "${pkgname%-git}"
   export RUSTUP_TOOLCHAIN=stable
   cargo fetch --locked --target host-tuple
+
+  # Add cargo build arg support to justfile
+  patch -Np1 -i ../6.patch
 }
 
 build() {
@@ -39,11 +45,12 @@ build() {
   export ZSTD_SYS_USE_PKG_CONFIG=1
   export RUSTUP_TOOLCHAIN=stable
   export CARGO_TARGET_DIR=target
-  cargo build --frozen --release
+  just piko-build --frozen
 }
 
 package() {
   cd "${pkgname%-git}"
-  install -Dm755 "target/release/${pkgname%-git}" -t "$pkgdir/usr/bin/"
+  just destdir="$pkgdir" _piko-copy
+
   install -Dm644 LICENSE-MIT -t "$pkgdir/usr/share/licenses/$pkgname/"
 }
