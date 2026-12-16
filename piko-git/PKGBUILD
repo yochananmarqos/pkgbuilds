@@ -1,5 +1,9 @@
-pkgname=piko-git
-pkgver=1.0.0.r10.g3248b84
+pkgname=(
+  piko-git
+  piko-gui-git
+)
+pkgbase=piko-git
+pkgver=1.1.0.r0.g84b520c
 pkgrel=1
 pkgdesc="A simple, secure ALPM package manager"
 arch=('x86_64')
@@ -11,46 +15,68 @@ depends=(
   'libgcc'
   'libgpg-error'
   'libseccomp'
+  'polkit'
   'zstd'
 )
 makedepends=(
   'cargo'
   'git'
+  'gtk4'
   'just'
+  'libadwaita'
 )
-provides=("${pkgname%-git}")
-conflicts=("${pkgname%-git}")
-source=('git+https://github.com/guinux/piko.git'
-        'https://github.com/guinux/piko/pull/6.patch')
-sha256sums=('SKIP'
-            '7ad65c04fa3142cf833b9972aba7949386fb6f4da2ffec5b3dd09cad9c3ab806')
+checkdepends=('desktop-file-utils')
+source=('git+https://github.com/guinux/piko.git')
+sha256sums=('SKIP')
 
 pkgver() {
-  cd "${pkgname%-git}"
+  cd "${pkgbase%-git}"
   git describe --long --tags --abbrev=7 | sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g'
 }
 
 prepare() {
-  cd "${pkgname%-git}"
+  cd "${pkgbase%-git}"
   export RUSTUP_TOOLCHAIN=stable
   cargo fetch --locked --target host-tuple
-
-  # Add cargo build arg support to justfile
-  patch -Np1 -i ../6.patch
 }
 
 build() {
-  cd "${pkgname%-git}"
+  cd "${pkgbase%-git}"
   CFLAGS+=" -ffat-lto-objects"
   export ZSTD_SYS_USE_PKG_CONFIG=1
   export RUSTUP_TOOLCHAIN=stable
   export CARGO_TARGET_DIR=target
-  just piko-build --frozen
+  just build --frozen
 }
 
-package() {
-  cd "${pkgname%-git}"
-  just destdir="$pkgdir" _piko-copy
+check() {
+  cd "${pkgbase%-git}"
+  desktop-file-validate "crates/${pkgbase%-git}-gui/data/org.manjaro.Piko.desktop"
+}
+
+package_piko-git() {
+  pkgdesc+=" (daemon and CLI)"
+  provides=("${pkgname%-git}")
+  conflicts=("${pkgname%-git}")
+
+  cd "${pkgbase%-git}"
+  just destdir="$pkgdir" _piko-copy _daemon-copy _updates-copy
+
+  install -Dm644 LICENSE-MIT -t "$pkgdir/usr/share/licenses/$pkgname/"
+}
+
+package_piko-gui-git() {
+  pkgdesc+=" (desktop application)"
+  depends=(
+    'gtk4'
+    'libadwaita'
+    'piko-git'
+  )
+  provides=("${pkgname%-git}")
+  conflicts=("${pkgname%-git}")
+
+  cd "${pkgbase%-git}"
+   just destdir="$pkgdir" _gui-copy
 
   install -Dm644 LICENSE-MIT -t "$pkgdir/usr/share/licenses/$pkgname/"
 }
