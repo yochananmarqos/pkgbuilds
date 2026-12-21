@@ -36,6 +36,9 @@ prepare() {
   cd "OpenSCQ30-$pkgver"
   export RUSTUP_TOOLCHAIN=stable
   cargo fetch --target host-tuple
+
+  # Correct bash-completion install directory
+  sed -i 's/bash-completions/bash-completion/g' cli/scripts/install.sh
 }
 
 build() {
