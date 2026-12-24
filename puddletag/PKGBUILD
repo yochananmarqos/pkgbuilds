@@ -1,26 +1,32 @@
 # https://aur.archlinux.org/packages/puddletag
 
 pkgname=puddletag
-pkgver=2.5.0
+pkgver=3.0.0
 pkgrel=1
 pkgdesc='An audio tag editor for GNU/Linux'
 arch=('any')
 url="https://docs.puddletag.net"
 license=('GPL-3.0-or-later')
 depends=(
+  'python-audioop-lts'
+  'python-audioread'
   'python-certifi'
   'python-charset-normalizer'
-  'python-configobj'
   'python-distro'
   'python-idna'
   'python-mutagen'
+  'python-pyacoustid'
   'python-pyparsing'
-  'python-pyqt5'
-  'python-pyqt5-sip'
+  'python-pyqt6'
+  'python-pyqt6-sip'
   'python-requests'
+  'python-send2trash'
+  'python-standard-aifc'
+  'python-standard-chunk'
+  'python-standard-sunau'
   'python-unidecode'
   'python-urllib3'
-  'qt5-svg'
+  'qt6-svg'
 )
 makedepends=(
   'python-build'
@@ -28,18 +34,23 @@ makedepends=(
   'python-setuptools'
   'python-wheel'
 )
-optdepends=(
-  'python-levenshtein: faster duplicate matching'
-  'python-lxml: additional tag sources'
-  'python-pyacoustid: AcoustID support'
-  'quodlibet: QuodLibet library support'
+checkdepends=(
+  'appstream'
+  'desktop-file-utils'
 )
+optdepends=('quodlibet: QuodLibet library support')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/puddletag/puddletag/archive/${pkgver}.tar.gz")
-sha512sums=('05190c3c03d25bde1c247929fa76036a1975565ca22484cfff195a0921310bcb1bbcbf254f69d96811866e900e81193040cd2a853c5301acbb8d0fe783f9e6ba')
+sha512sums=('dc4abc475884a955f200ef073def4cdda5e428bd311c1a4aed1f680d87d657c538a7c7e87336c1c4c1381b9702cc3a441c800b385f761acb30f3e03b2d2435a1')
 
 build() {
   cd "${pkgname}-${pkgver}"
   python -m build --wheel --no-isolation
+}
+
+check() {
+  cd "${pkgname}-${pkgver}"
+  appstreamcli validate --no-net "net.$pkgname.puddletag.metainfo.xml"
+  desktop-file-validate "$pkgname.desktop"
 }
 
 package() {

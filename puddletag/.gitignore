@@ -5,3 +5,7 @@
 !.gitignore
 !PKGBUILD
 !.SRCINFO
+!.nvchecker.toml
+!LICENSE
+!keys/
+!keys/pgp/*
