@@ -1,7 +1,7 @@
 # https://aur.archlinux.org/packages/librespeed-cli
 
 pkgname=librespeed-cli
-pkgver=1.0.15
+pkgver=1.0.16
 pkgrel=1
 pkgdesc="Command line client for LibreSpeed"
 arch=('x86_64' 'aarch64')
@@ -13,7 +13,7 @@ makedepends=(
   'go'
 )
 source=("git+https://github.com/librespeed/speedtest-cli.git#tag=v$pkgver")
-sha256sums=('8e1389e1694ee4533717f4938ca08bc1bddec67e0bc47b89e8e6d725806e0873')
+sha256sums=('b6a1368f0b7dbbf1e01b9e45075d6eb18ef809434d62195cd31b91cf6c42675d')
 
 build() {
   cd speedtest-cli
