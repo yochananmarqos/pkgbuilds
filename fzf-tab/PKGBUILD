@@ -1,7 +1,7 @@
 # https://aur.archlinux.org/packages/fzf-tab
 
 pkgname=fzf-tab
-pkgver=1.3.0
+pkgver=1.4.0
 pkgrel=1
 pkgdesc="Replace zsh's default completion selection menu with fzf"
 arch=('any')
@@ -13,14 +13,11 @@ depends=(
 )
 makedepends=('git')
 source=("git+https://github.com/Aloxaf/fzf-tab.git#tag=v${pkgver}")
-sha256sums=('8ee0b65ef4c97d738a1fdb5f5c6ad2e1e91d54407f3bc6a457ea1d88656278e9')
+sha256sums=('dab6df324834c59d8f12f16734563f2fba8d525b206e9dbd76160c7c253ee2a2')
 
 check() {
-  cd "${pkgname}"
-
-  pushd test
+  cd "${pkgname}/test"
   ZTST_verbose=1 zsh -f ./runtests.zsh fzftab.ztst
-  popd
 }
 
 package() {
