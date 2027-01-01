@@ -1,0 +1,39 @@
+
+pkgname=gauge
+pkgver=0.1.9
+pkgrel=1
+pkgdesc="High precision unit converter"
+arch=('any')
+url="https://github.com/josephmawa/Gauge"
+license=('GPL-3.0-or-later')
+depends=(
+  'gjs'
+  'gtk4'
+  'libadwaita'
+)
+makedepends=('meson')
+checkdepends=(
+  'appstream'
+  'desktop-file-utils'
+)
+source=("Gauge-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('30c53f3ff19f10fccdd1f6acc6d03b306f57cd9a7c74c442c52e19caf6424431')
+
+prepare() {
+  cd "Gauge-$pkgver"
+}
+
+build() {
+  arch-meson "Gauge-$pkgver" build
+  meson compile -C build
+}
+
+check() {
+  meson test -C build --no-rebuild --print-errorlogs
+}
+
+package() {
+  meson install -C build --no-rebuild --destdir "$pkgdir"
+
+  ln -s /usr/bin/io.github.josephmawa.Gauge "$pkgdir/usr/bin/$pkgname"
+}
